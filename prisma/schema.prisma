@@ -1,0 +1,62 @@
+// Prisma schema for "Abandoned in Place" — NASA's Discarded Equipment Storytelling
+// NASA Space Apps Challenge 2026
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// A catalog entry in the "museum" of discarded NASA equipment.
+// Each artifact is one story: what it was, why it was left, where it is now.
+model Artifact {
+  id           String  @id @default(cuid())
+  slug         String  @unique
+  catalogNo    String // e.g. "LUN-1969-07"
+  name         String
+  category     String // LUNAR | ORBITAL | REENTRY | MUSEUM | GROUND | INTERSTELLAR
+  statusLabel  String // short chip label, e.g. "Still on the Moon"
+  statusTone   String // lunar | orbital | gone | museum | ground | eternal
+  mission      String
+  year         Int // year the equipment was discarded / abandoned / lost
+  yearRange    String? // optional display range e.g. "1971–1972"
+  era          String // "The Apollo Era" etc.
+  summary      String // one-sentence hook
+  story        String // long-form narrative, paragraphs separated by \n\n
+  whyAbandoned String
+  whereNow     String
+  legacy       String
+  funFact      String
+  imageIds     String // JSON array of NASA images-API nasa_id strings (index 0 = primary)
+  facts        String // JSON array of { label, value }
+  orbit        String? // JSON orbit params for Orbit Theater: { r, tilt, speed, color, dead }
+  featured     Boolean @default(false)
+  order        Int     @default(0)
+  notes        RelicNote[]
+}
+
+// Quiz questions for the "Trash or Treasure?" interactive quiz.
+model QuizQuestion {
+  id           String  @id @default(cuid())
+  prompt       String
+  options      String // JSON array of strings
+  answerIndex  Int
+  explanation  String
+  artifactSlug String? // link back to artifact story
+  order        Int     @default(0)
+}
+
+// Community wall: visitors leave messages for the future archaeologists.
+model RelicNote {
+  id         String   @id @default(cuid())
+  name       String
+  message    String
+  // Secret handed to the author's browser at pin-time; authorizes edit/delete.
+  token      String?
+  artifactId String?
+  artifact   Artifact? @relation(fields: [artifactId], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+}

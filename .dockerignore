@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.env
+.env.*
+*.log
+shots
+tool-results
+download
+tests
+.claude
+.z-ai-config
+prompt

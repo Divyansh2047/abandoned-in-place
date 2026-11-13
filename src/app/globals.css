@@ -1,0 +1,376 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-label);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/*
+ * "Abandoned in Place" theme — a warm, dark museum-at-night palette.
+ * Near-black stone backgrounds, amber-gold accents, rust-orange secondaries.
+ */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.156 0.006 75);
+  --foreground: oklch(0.93 0.008 85);
+  --card: oklch(0.196 0.008 70);
+  --card-foreground: oklch(0.93 0.008 85);
+  --popover: oklch(0.185 0.008 70);
+  --popover-foreground: oklch(0.93 0.008 85);
+  --primary: oklch(0.837 0.128 66.29);
+  --primary-foreground: oklch(0.18 0.02 70);
+  --secondary: oklch(0.24 0.01 70);
+  --secondary-foreground: oklch(0.93 0.008 85);
+  --muted: oklch(0.24 0.01 70);
+  --muted-foreground: oklch(0.66 0.012 75);
+  --accent: oklch(0.24 0.015 70);
+  --accent-foreground: oklch(0.93 0.008 85);
+  --destructive: oklch(0.62 0.2 25);
+  --border: oklch(0.93 0.008 85 / 12%);
+  --input: oklch(0.93 0.008 85 / 14%);
+  --ring: oklch(0.837 0.128 66.29 / 60%);
+  --chart-1: oklch(0.837 0.128 66.29);
+  --chart-2: oklch(0.705 0.152 42.5);
+  --chart-3: oklch(0.72 0.1 145);
+  --chart-4: oklch(0.77 0.14 84);
+  --chart-5: oklch(0.66 0.012 75);
+  --sidebar: oklch(0.196 0.008 70);
+  --sidebar-foreground: oklch(0.93 0.008 85);
+  --sidebar-primary: oklch(0.837 0.128 66.29);
+  --sidebar-primary-foreground: oklch(0.18 0.02 70);
+  --sidebar-accent: oklch(0.24 0.01 70);
+  --sidebar-accent-foreground: oklch(0.93 0.008 85);
+  --sidebar-border: oklch(0.93 0.008 85 / 12%);
+  --sidebar-ring: oklch(0.837 0.128 66.29 / 60%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-display), system-ui, sans-serif;
+  }
+  ::selection {
+    background: oklch(0.837 0.128 66.29 / 35%);
+    color: var(--foreground);
+  }
+}
+
+/* Custom scrollbar — thin, warm */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.156 0.006 75);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.35 0.02 70);
+  border-radius: 8px;
+  border: 2px solid oklch(0.156 0.006 75);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.5 0.05 70);
+}
+
+/* Utility classes for the museum aesthetic */
+.font-label {
+  font-family: var(--font-label), ui-monospace, monospace;
+  letter-spacing: 0.08em;
+}
+
+.grain-overlay {
+  position: relative;
+}
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.text-glow-amber {
+  text-shadow: 0 0 24px oklch(0.837 0.128 66.29 / 45%), 0 0 64px oklch(0.837 0.128 66.29 / 20%);
+}
+
+/* Hide scrollbar for horizontal scrollers but keep scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Space cursor: hide the OS cursor only when the custom reticle is active.
+   The .custom-cursor class is added by SpaceCursor on non-touch devices only. */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+/* Rotating reticle ring for the space cursor */
+@keyframes reticle-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.reticle-ring {
+  animation: reticle-spin 8s linear infinite;
+  transition: transform 0.15s ease-out;
+}
+
+/* Ticket-stub / catalog card hover */
+.catalog-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
+}
+.catalog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -16px oklch(0 0 0 / 60%), 0 0 0 1px oklch(0.837 0.128 66.29 / 25%);
+  border-color: oklch(0.837 0.128 66.29 / 45%);
+}
+
+/* Museum neon-sign flicker for the hero wordmark — mostly lit, occasional
+   brown-out, like a real sign that has been running since 1971. */
+@keyframes neon-flicker {
+  0%, 100% { opacity: 1; }
+  2.5% { opacity: 0.55; }
+  4.5% { opacity: 1; }
+  41% { opacity: 1; }
+  42.5% { opacity: 0.72; }
+  44% { opacity: 1; }
+  77% { opacity: 1; }
+  78.5% { opacity: 0.58; }
+  80.5% { opacity: 1; }
+}
+.neon-sign {
+  animation: neon-flicker 7.5s linear infinite;
+  will-change: opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon-sign { animation: none; }
+}
+
+/* Light sheen sweeping across a button on hover */
+@keyframes sheen-sweep {
+  0% { transform: translateX(-140%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, oklch(0.98 0.03 90 / 40%), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+.sheen:hover::after {
+  animation: sheen-sweep 0.9s ease;
+}
+
+/* Blueprint dot grid — Exhibit 00 plate background */
+.blueprint-grid {
+  background-image: radial-gradient(oklch(0.93 0.008 85 / 6%) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Scroll cue: a light pulse traveling down a plumb line */
+@keyframes cue-drop {
+  0% { transform: translateY(-120%); opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translateY(460%); opacity: 0; }
+}
+.cue-dot {
+  animation: cue-drop 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cue-dot { animation: none; }
+}
+
+/* Slow ping for the live badge dot */
+@keyframes live-ping {
+  0% { transform: scale(1); opacity: 0.9; }
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.live-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ── Hero: the night-museum entrance scene ─────────────────────────────── */
+
+/* ── The Final Call · Flight Director console ─────────────────────── */
+
+/* EVA-1's console portrait blinks now and then, like any good docent */
+@keyframes eva-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+.eva-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eva-blink 4.6s infinite;
+}
+
+/* Critical telemetry pulse */
+@keyframes fd-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.fd-crit {
+  animation: fd-pulse 1.15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eva-eyes,
+  .fd-crit {
+    animation: none;
+  }
+}
+
+/* Breathing halo around the giant moon */
+@keyframes moon-breathe {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+.moon-halo {
+  animation: moon-breathe 9s ease-in-out infinite;
+}
+
+/* Museum searchlight sweeping the night sky */
+@keyframes searchlight-sweep {
+  0% { transform: rotate(-9deg); }
+  100% { transform: rotate(7deg); }
+}
+.searchlight {
+  transform-origin: top center;
+  animation: searchlight-sweep 16s ease-in-out infinite alternate;
+}
+
+/* Amber dust motes drifting up through the light */
+@keyframes mote-rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: var(--mote-o, 0.5); }
+  88% { opacity: var(--mote-o, 0.5); }
+  100% { transform: translate(var(--mote-x, 24px), -74vh); opacity: 0; }
+}
+.mote {
+  position: absolute;
+  bottom: -3vh;
+  border-radius: 9999px;
+  background: oklch(0.9 0.09 84);
+  filter: blur(0.6px);
+  animation: mote-rise linear infinite;
+}
+
+/* Museum marquee — an endless reel of the collection */
+@keyframes marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-scroll var(--marquee-dur, 52s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* The broken letter on the wordmark — a dead tube in the old sign */
+@keyframes dead-flicker {
+  0%, 100% { opacity: 0.42; }
+  2.5% { opacity: 0.12; }
+  5% { opacity: 0.46; }
+  8% { opacity: 0.16; }
+  11% { opacity: 0.42; }
+  46% { opacity: 0.42; }
+  48.5% { opacity: 0.1; }
+  51.5% { opacity: 0.42; }
+  76% { opacity: 0.42; }
+  77.5% { opacity: 0.2; }
+  80% { opacity: 0.42; }
+}
+.dead-letter {
+  animation: dead-flicker 12s linear infinite;
+}
+
+/* Outlined neon tube for "IN PLACE" */
+.title-outline {
+  -webkit-text-stroke: 2px oklch(0.837 0.128 66.29);
+  color: transparent;
+}
+@media (max-width: 640px) {
+  .title-outline {
+    -webkit-text-stroke-width: 1.4px;
+  }
+}
+
+/* Satellite circling the moon on a faint orbit ring */
+@keyframes sat-orbit {
+  to { transform: rotate(360deg); }
+}
+.sat-orbit {
+  animation: sat-orbit 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon-halo,
+  .searchlight,
+  .mote,
+  .marquee-track,
+  .dead-letter,
+  .sat-orbit {
+    animation: none;
+  }
+}
