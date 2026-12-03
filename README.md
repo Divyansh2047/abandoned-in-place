@@ -12,3 +12,4 @@ pinned: false
 
 NASA Space Apps Challenge 2026 — an online museum of NASA's discarded space
 equipment, guided by EVA-1, the Extravehicular Archivist.
+Website: https://abandoned-in-place.space-z.ai/ 
